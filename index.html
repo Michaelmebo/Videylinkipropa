@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Videy Player</title>
+<style>
+body{
+    margin:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+video{
+    width:100%;
+    max-width:900px;
+    background:#000;
+}
+</style>
+</head>
+<body>
+
+<video id="player" controls playsinline preload="metadata"></video>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+// Example: ?id=abc123
+const id = params.get("id");
+
+if (id) {
+    document.getElementById("player").src =
+        `https://cdn.videy.co/${id}.mp4`;
+} else {
+    document.body.innerHTML =
+        "<h2 style='color:white'>No video ID provided.</h2>";
+}
+</script>
+
+</body>
+</html>
